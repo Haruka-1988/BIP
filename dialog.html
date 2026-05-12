@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>確認</title>
+    <script
+      type="text/javascript"
+      src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"
+    ></script>
+    <style>
+      body {
+        font-family: "Yu Gothic", "Meiryo", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        background: #f3f3f3;
+      }
+      .container {
+        background: white;
+        padding: 32px 40px;
+        border-radius: 4px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        text-align: center;
+        max-width: 400px;
+      }
+      p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #333;
+        margin-bottom: 24px;
+      }
+      .buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+      }
+      button {
+        padding: 8px 32px;
+        font-size: 14px;
+        border: none;
+        border-radius: 2px;
+        cursor: pointer;
+      }
+      .yes {
+        background: #0078d4;
+        color: white;
+      }
+      .yes:hover { background: #106ebe; }
+      .no {
+        background: #f3f3f3;
+        color: #333;
+        border: 1px solid #ccc;
+      }
+      .no:hover { background: #e6e6e6; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <p>ビジネス情報プラットフォームの宛先（BIZINFO_PLATFORM）をセットしますか？</p>
+      <div class="buttons">
+        <button class="yes" id="btnYes">はい</button>
+        <button class="no"  id="btnNo">いいえ</button>
+      </div>
+    </div>
+
+    <script>
+      Office.onReady(() => {
+        document.getElementById("btnYes").addEventListener("click", () => {
+          // 親ウィンドウ（commands.js）に "yes" を送信してダイアログを閉じる
+          Office.context.ui.messageParent("yes");
+        });
+        document.getElementById("btnNo").addEventListener("click", () => {
+          // 親ウィンドウに "no" を送信してダイアログを閉じる
+          Office.context.ui.messageParent("no");
+        });
+      });
+    </script>
+  </body>
+</html>
