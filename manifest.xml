@@ -5,15 +5,15 @@
   xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
   xsi:type="MailApp">
 
-  <Id>【新規生成したGUIDを入力】</Id>
+  <Id>043b8a7b-7aed-4819-939d-f58ed3762dd7</Id>
   <Version>1.0.0.0</Version>
   <ProviderName>Marubeni</ProviderName>
   <DefaultLocale>ja-JP</DefaultLocale>
   <DisplayName DefaultValue="BIZINFO CC アドイン"/>
   <Description DefaultValue="メール送信時にBIZINFO_PLATFORMをCCに自動追加します"/>
-  <IconUrl DefaultValue="https://【Azure Static Web AppsのURL】/assets/icon-80.png"/>
-  <HighResolutionIconUrl DefaultValue="https://【Azure Static Web AppsのURL】/assets/icon-80.png"/>
-  <SupportUrl DefaultValue="https://【Azure Static Web AppsのURL】"/>
+  <IconUrl DefaultValue="https://officeimg.vo.msecnd.net/images/APP_icon.png"/>
+  <HighResolutionIconUrl DefaultValue="https://officeimg.vo.msecnd.net/images/APP_icon.png"/>
+  <SupportUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net"/>
 
   <Hosts>
     <Host Name="Mailbox"/>
@@ -21,10 +21,6 @@
 
   <Requirements>
     <Sets>
-      <!--
-        1.12 を最低要件とし、1.14対応環境では自動的にdialogが使われる。
-        1.12未満の環境にはアドイン自体がインストールされない。
-      -->
       <Set Name="Mailbox" MinVersion="1.12"/>
     </Sets>
   </Requirements>
@@ -32,7 +28,7 @@
   <FormSettings>
     <Form xsi:type="ItemEdit">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://【Azure Static Web AppsのURL】/commands.html"/>
+        <SourceLocation DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.html"/>
       </DesktopSettings>
     </Form>
   </FormSettings>
@@ -61,7 +57,6 @@
         <Host xsi:type="MailHost">
           <DesktopFormFactor>
 
-            <!-- Runtimes は DesktopFormFactor の先頭に記載（順序重要） -->
             <Runtimes>
               <Runtime resid="Contoso.Runtime.Url">
                 <Override type="javascript" resid="Contoso.Runtime.Js"/>
@@ -76,14 +71,6 @@
                   Type="OnMessageSend"
                   FunctionName="onMessageSendHandler"
                   SendMode="PromptUser">
-                  <!--
-                    SendMode="PromptUser":
-                    ・1.14以上の環境 → dialogでYes/Noを表示。
-                      Yesで送信ブロック＋CC追加、Noで送信続行。
-                      この場合PromptUserのネイティブ選択肢は表示されない。
-                    ・1.14未満の環境 → CCを自動追加してallowEvent:false。
-                      PromptUserにより「それでも送信する／キャンセル」が出る。
-                  -->
                 </LaunchEvent>
               </LaunchEvents>
             </ExtensionPoint>
@@ -96,10 +83,10 @@
         <bt:Urls>
           <bt:Url
             id="Contoso.Runtime.Url"
-            DefaultValue="https://【Azure Static Web AppsのURL】/commands.html"/>
+            DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.html"/>
           <bt:Url
             id="Contoso.Runtime.Js"
-            DefaultValue="https://【Azure Static Web AppsのURL】/commands.js"/>
+            DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.js"/>
         </bt:Urls>
         <bt:ShortStrings>
           <bt:String id="Contoso.Taskpane.Label" DefaultValue="BIZINFO CC アドイン"/>

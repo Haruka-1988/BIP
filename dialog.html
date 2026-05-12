@@ -65,15 +65,12 @@
         <button class="no"  id="btnNo">いいえ</button>
       </div>
     </div>
-
     <script>
       Office.onReady(() => {
         document.getElementById("btnYes").addEventListener("click", () => {
-          // 親ウィンドウ（commands.js）に "yes" を送信してダイアログを閉じる
           Office.context.ui.messageParent("yes");
         });
         document.getElementById("btnNo").addEventListener("click", () => {
-          // 親ウィンドウに "no" を送信してダイアログを閉じる
           Office.context.ui.messageParent("no");
         });
       });
