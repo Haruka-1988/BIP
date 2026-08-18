@@ -15,6 +15,11 @@
   <HighResolutionIconUrl DefaultValue="https://officeimg.vo.msecnd.net/images/APP_icon.png"/>
   <SupportUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net"/>
 
+  <!-- 修正点1: AppDomains の追加 -->
+  <AppDomains>
+    <AppDomain>https://red-field-007f06b10.7.azurestaticapps.net</AppDomain>
+  </AppDomains>
+
   <Hosts>
     <Host Name="Mailbox"/>
   </Hosts>
@@ -55,14 +60,15 @@
 
       <Hosts>
         <Host xsi:type="MailHost">
+
+          <!-- 修正点2: Runtimes の配置場所を DesktopFormFactor の外（Host の直下）に移動 -->
+          <Runtimes>
+            <Runtime resid="Contoso.Runtime.Url">
+              <Override type="javascript" resid="Contoso.Runtime.Js"/>
+            </Runtime>
+          </Runtimes>
+
           <DesktopFormFactor>
-
-            <Runtimes>
-              <Runtime resid="Contoso.Runtime.Url">
-                <Override type="javascript" resid="Contoso.Runtime.Js"/>
-              </Runtime>
-            </Runtimes>
-
             <FunctionFile resid="Contoso.Runtime.Url"/>
 
             <ExtensionPoint xsi:type="LaunchEvent">
@@ -73,6 +79,8 @@
                   SendMode="PromptUser">
                 </LaunchEvent>
               </LaunchEvents>
+              <!-- 修正点3: SourceLocation の追加 -->
+              <SourceLocation resid="Contoso.Runtime.Url"/>
             </ExtensionPoint>
 
           </DesktopFormFactor>
