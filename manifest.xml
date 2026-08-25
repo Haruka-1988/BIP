@@ -6,7 +6,7 @@
   xsi:type="MailApp">
 
   <Id>043b8a7b-7aed-4819-939d-f58ed3762dd7</Id>
-  <Version>1.0.0.1</Version>
+  <Version>2.0.0.0</Version>
   <ProviderName>Marubeni</ProviderName>
   <DefaultLocale>ja-JP</DefaultLocale>
   <DisplayName DefaultValue="BIZINFO CC アドイン"/>
@@ -15,7 +15,6 @@
   <HighResolutionIconUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
   <SupportUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net"/>
 
-  <!-- 修正点1: AppDomains の追加 -->
   <AppDomains>
     <AppDomain>https://red-field-007f06b10.7.azurestaticapps.net</AppDomain>
   </AppDomains>
@@ -33,7 +32,7 @@
   <FormSettings>
     <Form xsi:type="ItemEdit">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.html"/>
+        <SourceLocation DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/taskpane.html"/>
       </DesktopSettings>
     </Form>
   </FormSettings>
@@ -61,7 +60,6 @@
       <Hosts>
         <Host xsi:type="MailHost">
 
-          <!-- 修正点2: Runtimes の配置場所を DesktopFormFactor の外（Host の直下）に移動 -->
           <Runtimes>
             <Runtime resid="Contoso.Runtime.Url">
               <Override type="javascript" resid="Contoso.Runtime.Js"/>
@@ -71,6 +69,36 @@
           <DesktopFormFactor>
             <FunctionFile resid="Contoso.Runtime.Url"/>
 
+            <!-- Ribbon button to open the task pane -->
+            <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="Contoso.Group1">
+                  <Label resid="Contoso.Group1Label"/>
+                  <Icon>
+                    <bt:Image size="16" resid="Contoso.Icon.16"/>
+                    <bt:Image size="32" resid="Contoso.Icon.32"/>
+                    <bt:Image size="80" resid="Contoso.Icon.80"/>
+                  </Icon>
+                  <Control xsi:type="Button" id="Contoso.TaskpaneButton">
+                    <Label resid="Contoso.TaskpaneButton.Label"/>
+                    <Supertip>
+                      <Title resid="Contoso.TaskpaneButton.Label"/>
+                      <Description resid="Contoso.TaskpaneButton.Tooltip"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Contoso.Icon.16"/>
+                      <bt:Image size="32" resid="Contoso.Icon.32"/>
+                      <bt:Image size="80" resid="Contoso.Icon.80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Contoso.Taskpane.Url"/>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+
+            <!-- Send event: auto add Cc based on saved setting (no dialog) -->
             <ExtensionPoint xsi:type="LaunchEvent">
               <LaunchEvents>
                 <LaunchEvent
@@ -79,7 +107,6 @@
                   SendMode="PromptUser">
                 </LaunchEvent>
               </LaunchEvents>
-              <!-- 修正点3: SourceLocation の追加 -->
               <SourceLocation resid="Contoso.Runtime.Url"/>
             </ExtensionPoint>
 
@@ -92,15 +119,26 @@
           <bt:Url
             id="Contoso.Runtime.Url"
             DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.html"/>
-      <bt:Url
-        id="Contoso.Runtime.Js"
-        DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.js?v=2"/>
+          <bt:Url
+            id="Contoso.Runtime.Js"
+            DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.js?v=2"/>
+          <bt:Url
+            id="Contoso.Taskpane.Url"
+            DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/taskpane.html"/>
         </bt:Urls>
+        <bt:Images>
+          <bt:Image id="Contoso.Icon.16" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
+          <bt:Image id="Contoso.Icon.32" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
+          <bt:Image id="Contoso.Icon.80" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
+        </bt:Images>
         <bt:ShortStrings>
           <bt:String id="Contoso.Taskpane.Label" DefaultValue="BIZINFO CC アドイン"/>
+          <bt:String id="Contoso.Group1Label" DefaultValue="BIZINFO CC"/>
+          <bt:String id="Contoso.TaskpaneButton.Label" DefaultValue="BIZINFO CC設定"/>
         </bt:ShortStrings>
         <bt:LongStrings>
           <bt:String id="Contoso.Taskpane.Tooltip" DefaultValue="送信時にBIZINFO_PLATFORMをCCに追加します"/>
+          <bt:String id="Contoso.TaskpaneButton.Tooltip" DefaultValue="BIZINFO_PLATFORMをCcに追加するかどうかを設定します"/>
         </bt:LongStrings>
       </Resources>
 
