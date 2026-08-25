@@ -6,7 +6,7 @@
   xsi:type="MailApp">
 
   <Id>043b8a7b-7aed-4819-939d-f58ed3762dd7</Id>
-  <Version>2.0.0.0</Version>
+  <Version>2.0.0.1</Version>
   <ProviderName>Marubeni</ProviderName>
   <DefaultLocale>ja-JP</DefaultLocale>
   <DisplayName DefaultValue="BIZINFO CC アドイン"/>
@@ -115,6 +115,11 @@
       </Hosts>
 
       <Resources>
+        <bt:Images>
+          <bt:Image id="Contoso.Icon.16" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
+          <bt:Image id="Contoso.Icon.32" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
+          <bt:Image id="Contoso.Icon.80" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
+        </bt:Images>
         <bt:Urls>
           <bt:Url
             id="Contoso.Runtime.Url"
@@ -126,11 +131,6 @@
             id="Contoso.Taskpane.Url"
             DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/taskpane.html"/>
         </bt:Urls>
-        <bt:Images>
-          <bt:Image id="Contoso.Icon.16" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
-          <bt:Image id="Contoso.Icon.32" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
-          <bt:Image id="Contoso.Icon.80" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
-        </bt:Images>
         <bt:ShortStrings>
           <bt:String id="Contoso.Taskpane.Label" DefaultValue="BIZINFO CC アドイン"/>
           <bt:String id="Contoso.Group1Label" DefaultValue="BIZINFO CC"/>
