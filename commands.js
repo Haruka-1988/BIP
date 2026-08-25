@@ -75,15 +75,15 @@ function handleWithDialog(event, item) {
                 event.completed({
                   allowEvent: false,
                   errorMessage:
-                    "Cc に BIZINFO_PLATFORM を追加しました。\n" +
-                    "内容をご確認のうえ、もう一度［送信］ボタンを押してください。",
+                    "BIZINFO_PLATFORM has been added to Cc.\n" +
+                    "Please review the message and click [Send] again.",
                 });
               } else {
                 event.completed({
                   allowEvent: false,
                   errorMessage:
-                    "CC の追加に失敗しました。\n" +
-                    "Cc に「BIZINFO_PLATFORM@marubeni.com」を手動で追加してから再送信してください。",
+                    "Failed to add BIZINFO_PLATFORM to Cc.\n" +
+                    "Please add \"BIZINFO_PLATFORM@marubeni.com\" to Cc manually and resend.",
                 });
               }
             } else {
@@ -118,16 +118,16 @@ async function handleWithPromptUser(event, item) {
     event.completed({
       allowEvent: false,
       errorMessage:
-        "Cc に BIZINFO_PLATFORM を追加しました。\n" +
-        "内容をご確認のうえ、もう一度［送信］ボタンを押してください。\n" +
+        "BIZINFO_PLATFORM has been added to Cc.\n" +
+        "Please review the message and click [Send] again.\n" +
         "（「それでも送信する」を選ぶと追加なしで送信されます）",
     });
   } else {
     event.completed({
       allowEvent: false,
       errorMessage:
-        "BIZINFO_PLATFORM が宛先に含まれていません。\n" +
-        "Cc に「BIZINFO_PLATFORM@marubeni.com」を追加してから再送信してください。",
+        "BIZINFO_PLATFORM is not included in the recipients.\n" +
+        "Please add \"BIZINFO_PLATFORM@marubeni.com\" to Cc and resend.",
     });
   }
 }
