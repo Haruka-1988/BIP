@@ -35,10 +35,14 @@ async function onMessageSendHandler(event) {
       await handleWithPromptUser(event, item);
     }
 
-  } catch (error) {
-    console.error("onMessageSendHandler error:", error);
-    event.completed({ allowEvent: true });
-  }
+} catch (error) {
+  console.error("onMessageSendHandler error:", error);
+  event.completed({
+    // 本番運用時はTrueにしてOK
+    allowEvent: false,
+    errorMessage: "アドイン内でエラーが発生しました: " + error.message,
+  });
+}
 }
 
 /**
@@ -48,7 +52,7 @@ function handleWithDialog(event, item) {
   return new Promise((resolve) => {
     Office.context.ui.displayDialogAsync(
       DIALOG_URL,
-      { height: 30, width: 30, displayInIframe: true },
+      { height: 25, width: 25, displayInIframe: true },
       (asyncResult) => {
         if (asyncResult.status === Office.AsyncResultStatus.Failed) {
           // ダイアログが開けなかった場合はフォールバックへ
