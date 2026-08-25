@@ -12,7 +12,7 @@
   <DisplayName DefaultValue="BIZINFO CC アドイン"/>
   <Description DefaultValue="メール送信時にBIZINFO_PLATFORMをCCに自動追加します"/>
   <IconUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
-  <HighResolutionIconUrl DefaultValue="https://officeimg.vo.msecnd.net/images/APP_icon.png"/>
+  <HighResolutionIconUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
   <SupportUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net"/>
 
   <!-- 修正点1: AppDomains の追加 -->
