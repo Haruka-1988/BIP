@@ -42,11 +42,20 @@ function handleWithDialog(event, item) {
   return new Promise((resolve) => {
     Office.context.ui.displayDialogAsync(
       DIALOG_URL,
-      { height: 25, width: 25, displayInIframe: true },
+      { height: 25, width: 25 },   // displayInIframe を削除
       (asyncResult) => {
         if (asyncResult.status === Office.AsyncResultStatus.Failed) {
-          // If the dialog fails to open, fall back to PromptUser
-          handleWithPromptUser(event, item).then(resolve);
+          // デバッグ用：失敗理由を一時的に表示する
+          console.error("displayDialogAsync failed:", asyncResult.error);
+          event.completed({
+            allowEvent: false,
+            errorMessage:
+              "DEBUG: displayDialogAsync failed. Code=" +
+              (asyncResult.error ? asyncResult.error.code : "unknown") +
+              " Message=" +
+              (asyncResult.error ? asyncResult.error.message : "unknown"),
+          });
+          resolve();
           return;
         }
 
@@ -59,7 +68,6 @@ function handleWithDialog(event, item) {
             dialog.close();
 
             if (messageArg.message === "yes") {
-              // Yes -> add to Cc -> continue sending automatically
               const addResult = await addBizinfoCCAsync(item);
               if (addResult.status === Office.AsyncResultStatus.Succeeded) {
                 event.completed({ allowEvent: true });
@@ -72,14 +80,12 @@ function handleWithDialog(event, item) {
                 });
               }
             } else {
-              // No -> continue sending as-is
               event.completed({ allowEvent: true });
             }
             resolve();
           }
         );
 
-        // If the dialog is closed with the X button, continue sending
         dialog.addEventHandler(
           Office.EventType.DialogEventReceived,
           (eventArg) => {
