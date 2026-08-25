@@ -120,7 +120,7 @@ async function handleWithPromptUser(event, item) {
       errorMessage:
         "BIZINFO_PLATFORM has been added to Cc.\n" +
         "Please review the message and click [Send] again.\n" +
-        "（「それでも送信する」を選ぶと追加なしで送信されます）",
+        "(Choose \"Send Anyway\" to send without adding it.)",
     });
   } else {
     event.completed({
