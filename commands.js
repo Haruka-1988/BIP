@@ -28,7 +28,7 @@ async function onMessageSendHandler(event) {
       Office.context.requirements.isSetSupported("Mailbox", "1.14");
 
     if (supports114) {
-      // 1.14以上：displayDialog でYes/Noを出す
+      // 1.14以上：displayDialogAsync でYes/Noを出す
       await handleWithDialog(event, item);
     } else {
       // 1.14未満：PromptUser フォールバック
@@ -42,11 +42,11 @@ async function onMessageSendHandler(event) {
 }
 
 /**
- * 【Mailbox 1.14以上】displayDialog を使ったYes/No確認
+ * 【Mailbox 1.14以上】displayDialogAsync を使ったYes/No確認
  */
 function handleWithDialog(event, item) {
   return new Promise((resolve) => {
-    Office.context.ui.displayDialog(
+    Office.context.ui.displayDialogAsync(
       DIALOG_URL,
       { height: 30, width: 30, displayInIframe: true },
       (asyncResult) => {
