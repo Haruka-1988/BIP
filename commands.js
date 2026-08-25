@@ -1,52 +1,42 @@
 "use strict";
 
-// ===== 定数 =====
+// ===== Constants =====
 const BIZINFO_ADDRESS = "BIZINFO_PLATFORM@marubeni.com";
 const BIZINFO_DISPLAY = "BIZINFO_PLATFORM";
 
-// ダイアログのURL
+// Dialog URL
 const DIALOG_URL = "https://red-field-007f06b10.7.azurestaticapps.net/dialog.html";
 
 Office.onReady(() => {});
 
 /**
- * OnMessageSend イベントハンドラ（Smart Alerts）
+ * OnMessageSend event handler (Smart Alerts)
  */
 async function onMessageSendHandler(event) {
   try {
     const item = Office.context.mailbox.item;
 
-    // すでに宛先に含まれていれば何もせず送信続行
+    // If BIZINFO_PLATFORM is already included, continue sending as-is
     const hasBizinfo = await checkHasBizinfoRecipient(item);
     if (hasBizinfo) {
       event.completed({ allowEvent: true });
       return;
     }
 
-    // Mailbox 1.14以上かどうか確認
-    const supports114 = Office.context.requirements &&
-      Office.context.requirements.isSetSupported("Mailbox", "1.14");
+    // Always use the custom Yes/No dialog (version check removed)
+    await handleWithDialog(event, item);
 
-    if (supports114) {
-      // 1.14以上：displayDialogAsync でYes/Noを出す
-      await handleWithDialog(event, item);
-    } else {
-      // 1.14未満：PromptUser フォールバック
-      await handleWithPromptUser(event, item);
-    }
-
-} catch (error) {
-  console.error("onMessageSendHandler error:", error);
-  event.completed({
-    // 本番運用時はTrueにしてOK
-    allowEvent: false,
-    errorMessage: "アドイン内でエラーが発生しました: " + error.message,
-  });
-}
+  } catch (error) {
+    console.error("onMessageSendHandler error:", error);
+    event.completed({
+      allowEvent: false,
+      errorMessage: "An error occurred in the add-in: " + error.message,
+    });
+  }
 }
 
 /**
- * 【Mailbox 1.14以上】displayDialogAsync を使ったYes/No確認
+ * Custom Yes/No confirmation using displayDialogAsync
  */
 function handleWithDialog(event, item) {
   return new Promise((resolve) => {
@@ -55,29 +45,24 @@ function handleWithDialog(event, item) {
       { height: 25, width: 25, displayInIframe: true },
       (asyncResult) => {
         if (asyncResult.status === Office.AsyncResultStatus.Failed) {
-          // ダイアログが開けなかった場合はフォールバックへ
+          // If the dialog fails to open, fall back to PromptUser
           handleWithPromptUser(event, item).then(resolve);
           return;
         }
 
         const dialog = asyncResult.value;
 
-        // ダイアログからのメッセージを受け取る
+        // Receive message from the dialog
         dialog.addEventHandler(
           Office.EventType.DialogMessageReceived,
           async (messageArg) => {
             dialog.close();
 
             if (messageArg.message === "yes") {
-              // はい → CCに追加 → 送信キャンセル → メッセージ表示
+              // Yes -> add to Cc -> continue sending automatically
               const addResult = await addBizinfoCCAsync(item);
               if (addResult.status === Office.AsyncResultStatus.Succeeded) {
-                event.completed({
-                  allowEvent: false,
-                  errorMessage:
-                    "BIZINFO_PLATFORM has been added to Cc.\n" +
-                    "Please review the message and click [Send] again.",
-                });
+                event.completed({ allowEvent: true });
               } else {
                 event.completed({
                   allowEvent: false,
@@ -87,14 +72,14 @@ function handleWithDialog(event, item) {
                 });
               }
             } else {
-              // いいえ → そのまま送信続行
+              // No -> continue sending as-is
               event.completed({ allowEvent: true });
             }
             resolve();
           }
         );
 
-        // ×ボタンでダイアログを閉じた場合は送信続行
+        // If the dialog is closed with the X button, continue sending
         dialog.addEventHandler(
           Office.EventType.DialogEventReceived,
           (eventArg) => {
@@ -110,7 +95,7 @@ function handleWithDialog(event, item) {
 }
 
 /**
- * 【Mailbox 1.14未満フォールバック】PromptUser を使った処理
+ * Fallback handling with PromptUser (used only if displayDialogAsync fails)
  */
 async function handleWithPromptUser(event, item) {
   const addResult = await addBizinfoCCAsync(item);
@@ -132,10 +117,10 @@ async function handleWithPromptUser(event, item) {
   }
 }
 
-// ===== ヘルパー関数 =====
+// ===== Helper functions =====
 
 /**
- * To / Cc / Bcc に BIZINFO_PLATFORM が含まれているか確認
+ * Check whether BIZINFO_PLATFORM is included in To / Cc / Bcc
  */
 function checkHasBizinfoRecipient(item) {
   return new Promise((resolve, reject) => {
@@ -158,7 +143,7 @@ function checkHasBizinfoRecipient(item) {
 }
 
 /**
- * Recipients を非同期取得するラッパー
+ * Wrapper to get recipients asynchronously
  */
 function getRecipientsAsync(recipientsObj) {
   return new Promise((resolve) => {
@@ -173,7 +158,7 @@ function getRecipientsAsync(recipientsObj) {
 }
 
 /**
- * CC に BIZINFO_PLATFORM を追加する
+ * Add BIZINFO_PLATFORM to Cc
  */
 function addBizinfoCCAsync(item) {
   return new Promise((resolve) => {
@@ -184,7 +169,7 @@ function addBizinfoCCAsync(item) {
   });
 }
 
-// ===== グローバル登録（LaunchEventから呼び出されるために必須）=====
+// ===== Global registration (required for LaunchEvent to call this function) =====
 if (typeof Office.actions !== "undefined") {
   Office.actions.associate("onMessageSendHandler", onMessageSendHandler);
 }
