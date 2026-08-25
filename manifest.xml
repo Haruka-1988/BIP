@@ -6,7 +6,7 @@
   xsi:type="MailApp">
 
   <Id>043b8a7b-7aed-4819-939d-f58ed3762dd7</Id>
-  <Version>2.0.0.1</Version>
+  <Version>2.0.0.2</Version>
   <ProviderName>Marubeni</ProviderName>
   <DefaultLocale>ja-JP</DefaultLocale>
   <DisplayName DefaultValue="BIZINFO CC アドイン"/>
@@ -74,11 +74,6 @@
               <OfficeTab id="TabDefault">
                 <Group id="Contoso.Group1">
                   <Label resid="Contoso.Group1Label"/>
-                  <Icon>
-                    <bt:Image size="16" resid="Contoso.Icon.16"/>
-                    <bt:Image size="32" resid="Contoso.Icon.32"/>
-                    <bt:Image size="80" resid="Contoso.Icon.80"/>
-                  </Icon>
                   <Control xsi:type="Button" id="Contoso.TaskpaneButton">
                     <Label resid="Contoso.TaskpaneButton.Label"/>
                     <Supertip>
