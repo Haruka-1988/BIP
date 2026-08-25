@@ -26,49 +26,23 @@
         text-align: center;
         max-width: 400px;
       }
-      p {
-        font-size: 14px;
-        line-height: 1.6;
-        color: #333;
-        margin-bottom: 12px;
-      }
-      #statusText {
-        font-size: 11px;
-        color: #999;
-        margin-bottom: 16px;
-      }
-      .buttons {
-        display: flex;
-        gap: 12px;
-        justify-content: center;
-      }
-      button {
-        padding: 8px 32px;
-        font-size: 14px;
-        border: none;
-        border-radius: 2px;
-        cursor: pointer;
-      }
-      .yes {
-        background: #0078d4;
-        color: white;
-      }
+      p { font-size: 14px; line-height: 1.6; color: #333; margin-bottom: 12px; }
+      #statusText { font-size: 11px; color: #c00; margin-bottom: 16px; }
+      .buttons { display: flex; gap: 12px; justify-content: center; }
+      button { padding: 8px 32px; font-size: 14px; border: none; border-radius: 2px; cursor: pointer; }
+      .yes { background: #0078d4; color: white; }
       .yes:hover { background: #106ebe; }
-      .no {
-        background: #f3f3f3;
-        color: #333;
-        border: 1px solid #ccc;
-      }
+      .no { background: #f3f3f3; color: #333; border: 1px solid #ccc; }
       .no:hover { background: #e6e6e6; }
     </style>
   </head>
   <body>
     <div class="container">
-      <p>Would you like to add BIZINFO_PLATFORM to the recipients?</p>
+      <p>BIZINFO_PLATFORM をCcに追加しますか？</p>
       <p id="statusText">Initializing...</p>
       <div class="buttons">
-        <button class="yes" id="btnYes">Yes</button>
-        <button class="no"  id="btnNo">No</button>
+        <button class="yes" id="btnYes">はい</button>
+        <button class="no"  id="btnNo">いいえ</button>
       </div>
     </div>
     <script>
@@ -78,31 +52,25 @@
         try {
           if (Office && Office.context && Office.context.ui && Office.context.ui.messageParent) {
             Office.context.ui.messageParent(msg);
+            statusEl.textContent = "Sent: " + msg;
           } else {
-            statusEl.textContent = "ERROR: Office.context.ui is not available.";
+            statusEl.textContent = "ERROR: Office.context.ui not available";
           }
         } catch (e) {
           statusEl.textContent = "ERROR: " + e.message;
         }
       }
 
-      document.getElementById("btnYes").addEventListener("click", () => {
-        statusEl.textContent = "Sending 'yes'...";
-        safeMessageParent("yes");
-      });
-      document.getElementById("btnNo").addEventListener("click", () => {
-        statusEl.textContent = "Sending 'no'...";
-        safeMessageParent("no");
-      });
+      document.getElementById("btnYes").addEventListener("click", () => safeMessageParent("yes"));
+      document.getElementById("btnNo").addEventListener("click", () => safeMessageParent("no"));
 
       Office.onReady((info) => {
-        statusEl.textContent = "Ready (host=" + info.host + ")";
+        statusEl.textContent = "Ready (host=" + info.host + ", platform=" + info.platform + ")";
       });
 
-      // Office.onReady自体が発火しない場合の検知（5秒待って確認）
       setTimeout(() => {
         if (statusEl.textContent === "Initializing...") {
-          statusEl.textContent = "WARNING: Office.onReady did not fire within 5s.";
+          statusEl.textContent = "WARNING: Office.onReady did not fire within 5s";
         }
       }, 5000);
     </script>

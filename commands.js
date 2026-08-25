@@ -1,55 +1,90 @@
 "use strict";
 
-// ===== Constants =====
 const BIZINFO_ADDRESS = "BIZINFO_PLATFORM@marubeni.com";
 const BIZINFO_DISPLAY = "BIZINFO_PLATFORM";
+const DIALOG_URL = "https://red-field-007f06b10.7.azurestaticapps.net/dialog.html";
 
 Office.onReady(() => {});
 
-/**
- * OnMessageSend event handler (Smart Alerts)
- */
 async function onMessageSendHandler(event) {
   try {
     const item = Office.context.mailbox.item;
 
-    // If BIZINFO_PLATFORM is already included, continue sending as-is
     const hasBizinfo = await checkHasBizinfoRecipient(item);
     if (hasBizinfo) {
       event.completed({ allowEvent: true });
       return;
     }
 
-    // Add BIZINFO_PLATFORM to Cc, then show a prompt (Send Anyway / Don't Send)
-    const addResult = await addBizinfoCCAsync(item);
-    if (addResult.status === Office.AsyncResultStatus.Succeeded) {
-      event.completed({
-        allowEvent: false,
-        errorMessage:
-          "BIZINFO_PLATFORM has been added to Cc.\n" +
-          "Please review the message and click [Send] again.\n" +
-          "(Choose \"Send Anyway\" to send without adding it.)",
-      });
-    } else {
-      event.completed({
-        allowEvent: false,
-        errorMessage:
-          "BIZINFO_PLATFORM is not included in the recipients.\n" +
-          "Please add \"BIZINFO_PLATFORM@marubeni.com\" to Cc and resend.",
-      });
-    }
+    await handleWithDialog(event, item);
 
   } catch (error) {
     console.error("onMessageSendHandler error:", error);
-    event.completed({ allowEvent: true });
+    event.completed({
+      allowEvent: false,
+      errorMessage: "アドイン内でエラーが発生しました: " + error.message,
+    });
   }
 }
 
-// ===== Helper functions =====
+function handleWithDialog(event, item) {
+  return new Promise((resolve) => {
+    Office.context.ui.displayDialogAsync(
+      DIALOG_URL,
+      { height: 30, width: 30 },
+      (asyncResult) => {
+        if (asyncResult.status === Office.AsyncResultStatus.Failed) {
+          console.error("displayDialogAsync failed:", asyncResult.error);
+          event.completed({
+            allowEvent: false,
+            errorMessage:
+              "DEBUG: dialog failed. Code=" + asyncResult.error.code +
+              " Message=" + asyncResult.error.message,
+          });
+          resolve();
+          return;
+        }
 
-/**
- * Check whether BIZINFO_PLATFORM is included in To / Cc / Bcc
- */
+        const dialog = asyncResult.value;
+
+        dialog.addEventHandler(
+          Office.EventType.DialogMessageReceived,
+          async (messageArg) => {
+            dialog.close();
+
+            if (messageArg.message === "yes") {
+              const addResult = await addBizinfoCCAsync(item);
+              if (addResult.status === Office.AsyncResultStatus.Succeeded) {
+                event.completed({ allowEvent: true });
+              } else {
+                event.completed({
+                  allowEvent: false,
+                  errorMessage:
+                    "Cc への追加に失敗しました。手動で「BIZINFO_PLATFORM@marubeni.com」を追加してください。",
+                });
+              }
+            } else {
+              // No -> 追加せずそのまま送信
+              event.completed({ allowEvent: true });
+            }
+            resolve();
+          }
+        );
+
+        dialog.addEventHandler(
+          Office.EventType.DialogEventReceived,
+          (eventArg) => {
+            if (eventArg.error === 12006) {
+              event.completed({ allowEvent: true });
+              resolve();
+            }
+          }
+        );
+      }
+    );
+  });
+}
+
 function checkHasBizinfoRecipient(item) {
   return new Promise((resolve, reject) => {
     Promise.all([
@@ -70,9 +105,6 @@ function checkHasBizinfoRecipient(item) {
   });
 }
 
-/**
- * Wrapper to get recipients asynchronously
- */
 function getRecipientsAsync(recipientsObj) {
   return new Promise((resolve) => {
     recipientsObj.getAsync((result) => {
@@ -85,9 +117,6 @@ function getRecipientsAsync(recipientsObj) {
   });
 }
 
-/**
- * Add BIZINFO_PLATFORM to Cc
- */
 function addBizinfoCCAsync(item) {
   return new Promise((resolve) => {
     item.cc.addAsync(
@@ -97,7 +126,6 @@ function addBizinfoCCAsync(item) {
   });
 }
 
-// ===== Global registration (required for LaunchEvent to call this function) =====
 if (typeof Office.actions !== "undefined") {
   Office.actions.associate("onMessageSendHandler", onMessageSendHandler);
 }
