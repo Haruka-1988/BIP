@@ -132,8 +132,8 @@
           <bt:String id="Contoso.TaskpaneButton.Label" DefaultValue="BIZINFO"/>
         </bt:ShortStrings>
         <bt:LongStrings>
-          <bt:String id="Contoso.Taskpane.Tooltip" DefaultValue="送信時にBIZINFO_PLATFORMをCCに追加します"/>
-          <bt:String id="Contoso.TaskpaneButton.Tooltip" DefaultValue="BIZINFO_PLATFORMをCcに追加するかどうかを設定します"/>
+          <bt:String id="Contoso.Taskpane.Tooltip" DefaultValue="Automatically adds BIZINFO_PLATFORM to Cc when sending"/>
+          <bt:String id="Contoso.TaskpaneButton.Tooltip" DefaultValue="Configure whether to add BIZINFO_PLATFORM to Cc"/>
         </bt:LongStrings>
       </Resources>
 
