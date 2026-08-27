@@ -8,15 +8,15 @@ Office.onReady(() => {
   const chk = document.getElementById("chkAddCc");
   const status = document.getElementById("status");
 
-  // タスクペインを開いた瞬間、現状のCcを確認
+  // When the task pane is opened, check the current Cc list
   checkHasBizinfoRecipient().then((hasBizinfo) => {
     chk.checked = hasBizinfo;
-    // Ccに入っていなければ、デフォルトで追加する
+    // If not present in Cc, add it by default
     if (!hasBizinfo) {
       addBizinfoCC(() => {
         chk.checked = true;
         saveSetting(true);
-        status.textContent = "Cc に BIZINFO_PLATFORM を追加しました";
+        status.textContent = "BIZINFO_PLATFORM has been added to Cc";
         setTimeout(() => { status.textContent = ""; }, 2000);
       });
     } else {
@@ -28,13 +28,13 @@ Office.onReady(() => {
     if (chk.checked) {
       addBizinfoCC(() => {
         saveSetting(true);
-        status.textContent = "Cc に追加しました";
+        status.textContent = "Added to Cc";
         setTimeout(() => { status.textContent = ""; }, 2000);
       });
     } else {
       removeBizinfoCC(() => {
         saveSetting(false);
-        status.textContent = "Cc から削除しました";
+        status.textContent = "Removed from Cc";
         setTimeout(() => { status.textContent = ""; }, 2000);
       });
     }
