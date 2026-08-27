@@ -6,11 +6,11 @@
   xsi:type="MailApp">
 
   <Id>043b8a7b-7aed-4819-939d-f58ed3762dd7</Id>
-  <Version>2.0.0.2</Version>
+  <Version>2.0.0.3</Version>
   <ProviderName>Marubeni</ProviderName>
   <DefaultLocale>ja-JP</DefaultLocale>
-  <DisplayName DefaultValue="BIZINFO CC アドイン"/>
-  <Description DefaultValue="メール送信時にBIZINFO_PLATFORMをCCに自動追加します"/>
+  <DisplayName DefaultValue="BIZINFO for APAC"/>
+  <Description DefaultValue="Automatically adds BIZINFO_PLATFORM to Cc when sending an email"/>
   <IconUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
   <HighResolutionIconUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
   <SupportUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net"/>
@@ -127,9 +127,9 @@
             DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/taskpane.html"/>
         </bt:Urls>
         <bt:ShortStrings>
-          <bt:String id="Contoso.Taskpane.Label" DefaultValue="BIZINFO CC アドイン"/>
-          <bt:String id="Contoso.Group1Label" DefaultValue="BIZINFO CC"/>
-          <bt:String id="Contoso.TaskpaneButton.Label" DefaultValue="BIZINFO CC設定"/>
+          <bt:String id="Contoso.Taskpane.Label" DefaultValue="BIZINFO"/>
+          <bt:String id="Contoso.Group1Label" DefaultValue="BIZINFO"/>
+          <bt:String id="Contoso.TaskpaneButton.Label" DefaultValue="BIZINFO"/>
         </bt:ShortStrings>
         <bt:LongStrings>
           <bt:String id="Contoso.Taskpane.Tooltip" DefaultValue="送信時にBIZINFO_PLATFORMをCCに追加します"/>
