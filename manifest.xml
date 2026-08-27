@@ -121,7 +121,7 @@
             DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.html"/>
           <bt:Url
             id="Contoso.Runtime.Js"
-            DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.js?v=2"/>
+            DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.js?v=3"/>
           <bt:Url
             id="Contoso.Taskpane.Url"
             DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/taskpane.html"/>
