@@ -10,11 +10,11 @@
   <DefaultLocale>ja-JP</DefaultLocale>
   <DisplayName DefaultValue="BIP Auto CC (Test)"/>
   <Description DefaultValue="メール作成時にBIZINFO_PLATFORMをCcへ自動セットします（不要時は手動で削除可能）。"/>
-  <IconUrl DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/assets/icon-64.png"/>
-  <HighResolutionIconUrl DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/assets/icon-128.png"/>
-  <SupportUrl DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/commands.html"/>
+  <IconUrl DefaultValue="https://haruka-1988.github.io/BIP/bip-cc/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://haruka-1988.github.io/BIP/bip-cc/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://haruka-1988.github.io/BIP/bip-cc/commands.html"/>
   <AppDomains>
-    <AppDomain>https://__GITHUB_DOMAIN__</AppDomain>
+    <AppDomain>https://haruka-1988.github.io</AppDomain>
   </AppDomains>
   <Hosts>
     <Host Name="Mailbox"/>
@@ -27,7 +27,7 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/commands.html"/>
+        <SourceLocation DefaultValue="https://haruka-1988.github.io/BIP/bip-cc/commands.html"/>
         <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
@@ -67,8 +67,8 @@
       </Hosts>
       <Resources>
         <bt:Urls>
-          <bt:Url id="WebViewRuntime.Url" DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/commands.html"/>
-          <bt:Url id="JSRuntime.Url" DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/launchevent.js"/>
+          <bt:Url id="WebViewRuntime.Url" DefaultValue="https://haruka-1988.github.io/BIP/bip-cc/commands.html"/>
+          <bt:Url id="JSRuntime.Url" DefaultValue="https://haruka-1988.github.io/BIP/bip-cc/launchevent.js"/>
         </bt:Urls>
         <bt:LongStrings>
           <bt:String id="residAppDesc" DefaultValue="メール作成時にBIZINFO_PLATFORMをCcへ自動セットします（不要時は手動で削除可能）。"/>
