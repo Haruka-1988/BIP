@@ -1,143 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<OfficeApp
-  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides"
   xsi:type="MailApp">
-
-  <Id>043b8a7b-7aed-4819-939d-f58ed3762dd7</Id>
-  <Version>2.0.0.3</Version>
-  <ProviderName>Marubeni</ProviderName>
+  <Id>8737f11c-5f17-44be-b37e-fdf1daee0e59</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Marubeni Test</ProviderName>
   <DefaultLocale>ja-JP</DefaultLocale>
-  <DisplayName DefaultValue="BIZINFO for APAC"/>
-  <Description DefaultValue="Automatically adds BIZINFO_PLATFORM to Cc when sending an email"/>
-  <IconUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
-  <HighResolutionIconUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
-  <SupportUrl DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net"/>
-
+  <DisplayName DefaultValue="BIP Auto CC (Test)"/>
+  <Description DefaultValue="メール作成時にBIZINFO_PLATFORMをCcへ自動セットします（不要時は手動で削除可能）。"/>
+  <IconUrl DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/commands.html"/>
   <AppDomains>
-    <AppDomain>https://red-field-007f06b10.7.azurestaticapps.net</AppDomain>
+    <AppDomain>https://__GITHUB_DOMAIN__</AppDomain>
   </AppDomains>
-
   <Hosts>
     <Host Name="Mailbox"/>
   </Hosts>
-
   <Requirements>
-    <Sets>
-      <Set Name="Mailbox" MinVersion="1.12"/>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="Mailbox"/>
     </Sets>
   </Requirements>
-
   <FormSettings>
-    <Form xsi:type="ItemEdit">
+    <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/taskpane.html"/>
+        <SourceLocation DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/commands.html"/>
+        <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
   </FormSettings>
-
   <Permissions>ReadWriteItem</Permissions>
-
   <Rule xsi:type="RuleCollection" Mode="Or">
-    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
   </Rule>
+  <DisableEntityHighlighting>true</DisableEntityHighlighting>
 
-  <VersionOverrides
-    xmlns="http://schemas.microsoft.com/office/mailappversionoverrides"
-    xsi:type="VersionOverridesV1_0">
-
-    <VersionOverrides
-      xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1"
-      xsi:type="VersionOverridesV1_1">
-
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Description resid="residAppDesc"/>
       <Requirements>
-        <bt:Sets>
-          <bt:Set Name="Mailbox" MinVersion="1.12"/>
+        <bt:Sets DefaultMinVersion="1.10">
+          <bt:Set Name="Mailbox"/>
         </bt:Sets>
       </Requirements>
-
       <Hosts>
         <Host xsi:type="MailHost">
-
           <Runtimes>
-            <Runtime resid="Contoso.Runtime.Url">
-              <Override type="javascript" resid="Contoso.Runtime.Js"/>
+            <!-- Outlook New / Web 用（HTML 経由で JS を読み込み） -->
+            <Runtime resid="WebViewRuntime.Url">
+              <!-- Classic Outlook 用（JS を直接実行） -->
+              <Override type="javascript" resid="JSRuntime.Url"/>
             </Runtime>
           </Runtimes>
-
           <DesktopFormFactor>
-            <FunctionFile resid="Contoso.Runtime.Url"/>
-
-            <!-- Ribbon button to open the task pane -->
-            <ExtensionPoint xsi:type="MessageComposeCommandSurface">
-              <OfficeTab id="TabDefault">
-                <Group id="Contoso.Group1">
-                  <Label resid="Contoso.Group1Label"/>
-                  <Control xsi:type="Button" id="Contoso.TaskpaneButton">
-                    <Label resid="Contoso.TaskpaneButton.Label"/>
-                    <Supertip>
-                      <Title resid="Contoso.TaskpaneButton.Label"/>
-                      <Description resid="Contoso.TaskpaneButton.Tooltip"/>
-                    </Supertip>
-                    <Icon>
-                      <bt:Image size="16" resid="Contoso.Icon.16"/>
-                      <bt:Image size="32" resid="Contoso.Icon.32"/>
-                      <bt:Image size="80" resid="Contoso.Icon.80"/>
-                    </Icon>
-                    <Action xsi:type="ShowTaskpane">
-                      <SourceLocation resid="Contoso.Taskpane.Url"/>
-                    </Action>
-                  </Control>
-                </Group>
-              </OfficeTab>
-            </ExtensionPoint>
-
-            <!-- Send event: auto add Cc based on saved setting (no dialog) -->
             <ExtensionPoint xsi:type="LaunchEvent">
               <LaunchEvents>
-                <LaunchEvent
-                  Type="OnMessageSend"
-                  FunctionName="onMessageSendHandler"
-                  SendMode="PromptUser">
-                </LaunchEvent>
+                <LaunchEvent Type="OnNewMessageCompose" FunctionName="onNewMessageComposeHandler"/>
               </LaunchEvents>
-              <SourceLocation resid="Contoso.Runtime.Url"/>
+              <SourceLocation resid="WebViewRuntime.Url"/>
             </ExtensionPoint>
-
           </DesktopFormFactor>
         </Host>
       </Hosts>
-
       <Resources>
-        <bt:Images>
-          <bt:Image id="Contoso.Icon.16" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
-          <bt:Image id="Contoso.Icon.32" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
-          <bt:Image id="Contoso.Icon.80" DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/icon-BIP.png"/>
-        </bt:Images>
         <bt:Urls>
-          <bt:Url
-            id="Contoso.Runtime.Url"
-            DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.html"/>
-          <bt:Url
-            id="Contoso.Runtime.Js"
-            DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/commands.js?v=3"/>
-          <bt:Url
-            id="Contoso.Taskpane.Url"
-            DefaultValue="https://red-field-007f06b10.7.azurestaticapps.net/taskpane.html"/>
+          <bt:Url id="WebViewRuntime.Url" DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/commands.html"/>
+          <bt:Url id="JSRuntime.Url" DefaultValue="https://__GITHUB_PAGES_URL__/bip-cc/launchevent.js"/>
         </bt:Urls>
-        <bt:ShortStrings>
-          <bt:String id="Contoso.Taskpane.Label" DefaultValue="BIZINFO"/>
-          <bt:String id="Contoso.Group1Label" DefaultValue="BIZINFO"/>
-          <bt:String id="Contoso.TaskpaneButton.Label" DefaultValue="BIZINFO"/>
-        </bt:ShortStrings>
         <bt:LongStrings>
-          <bt:String id="Contoso.Taskpane.Tooltip" DefaultValue="Automatically adds BIZINFO_PLATFORM to Cc when sending"/>
-          <bt:String id="Contoso.TaskpaneButton.Tooltip" DefaultValue="Configure whether to add BIZINFO_PLATFORM to Cc"/>
+          <bt:String id="residAppDesc" DefaultValue="メール作成時にBIZINFO_PLATFORMをCcへ自動セットします（不要時は手動で削除可能）。"/>
         </bt:LongStrings>
       </Resources>
-
     </VersionOverrides>
   </VersionOverrides>
-
 </OfficeApp>
