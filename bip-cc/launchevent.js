@@ -1,6 +1,23 @@
-// Outlook New / Classic 両対応: 新規メール作成・返信・転送開始時に Cc へ自動追加
+/* global Office, console */
+
+// Required for Outlook on the web / New Outlook (HTML runtime)
+Office.onReady();
+
 var TARGET_CC_DISPLAY_NAME = "BIZINFO_PLATFORM";
 var TARGET_CC_EMAIL = "BIZINFO_PLATFORM@marubeni.com";
+
+function notifyError(item, msg) {
+  try {
+    if (item && item.notificationMessages && item.notificationMessages.replaceAsync) {
+      item.notificationMessages.replaceAsync("bipAutoCcErr", {
+        type: Office.MailboxEnums.ItemNotificationMessageType.ErrorMessage,
+        message: "BIP Auto CC Error: " + msg
+      });
+    }
+  } catch (e) {
+    // ignore
+  }
+}
 
 function onNewMessageComposeHandler(event) {
   try {
@@ -12,6 +29,7 @@ function onNewMessageComposeHandler(event) {
 
     item.cc.getAsync(function (getResult) {
       if (getResult.status !== Office.AsyncResultStatus.Succeeded) {
+        notifyError(item, getResult.error ? getResult.error.message : "cc.getAsync failed");
         event.completed();
         return;
       }
@@ -43,6 +61,7 @@ function onNewMessageComposeHandler(event) {
         function (addResult) {
           if (addResult.status !== Office.AsyncResultStatus.Succeeded) {
             console.error("BIP Auto CC addAsync failed:", addResult.error);
+            notifyError(item, addResult.error ? addResult.error.message : "cc.addAsync failed");
           }
           event.completed();
         }
